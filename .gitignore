@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+.env/
+
+# VS Code
+.vscode/settings.json
+.vscode/launch.json
+.vscode/.ropeproject
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data
+*.db
+
+# Downloads/cache
+Downloads/
+downloads/

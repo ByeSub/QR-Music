@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>관리자 페이지 - QR Music System</title>
+      <link rel="stylesheet" href="static/admin.css" />
+   </head>
+   <body>
+      <!-- 로그인 화면 -->
+      <div id="loginScreen" class="login-screen">
+         <div class="login-container">
+            <h1>🔐 관리자 로그인</h1>
+            <form id="loginForm" class="login-form">
+               <div class="form-group">
+                  <input type="text" id="username" placeholder="사용자명" required />
+               </div>
+               <div class="form-group">
+                  <input type="password" id="password" placeholder="비밀번호" required />
+               </div>
+               <button type="submit" class="login-btn">로그인</button>
+            </form>
+            <div id="loginMessage" class="message" style="display: none"></div>
+         </div>
+      </div>
+
+      <!-- 관리자 대시보드 -->
+      <div id="adminDashboard" class="admin-dashboard" style="display: none">
+         <header class="admin-header">
+            <h1>🎵 관리자 제어판</h1>
+            <button id="logoutBtn" class="logout-btn">로그아웃</button>
+         </header>
+
+         <div class="dashboard-content">
+            <!-- 현재 재생 정보 -->
+            <section class="current-playing">
+               <h2>🎵 현재 재생 중</h2>
+               <div id="currentSong" class="current-song">
+                  <p>재생 중인 곡이 없습니다.</p>
+               </div>
+               <div class="playback-controls">
+                  <button id="skipBtn" class="control-btn">다음 곡</button>
+                  <button id="pauseBtn" class="control-btn">일시정지</button>
+               </div>
+            </section>
+
+            <!-- 대기열 관리 -->
+            <section class="queue-management">
+               <h2>📋 대기열 관리</h2>
+               <div id="adminQueue" class="admin-queue">
+                  <p>대기열을 불러오는 중...</p>
+               </div>
+            </section>
+
+            <!-- 텍스트 제어 -->
+            <section class="text-control">
+               <h2>📝 텍스트 출력 제어</h2>
+               <div class="control-panel">
+                  <div class="form-group">
+                     <label>표시할 텍스트</label>
+                     <textarea id="displayText" placeholder="화면에 표시할 텍스트를 입력하세요"></textarea>
+                  </div>
+                  <div class="form-row">
+                     <div class="form-group">
+                        <label>폰트 크기</label>
+                        <input type="range" id="fontSize" min="12" max="72" value="24" />
+                        <span id="fontSizeValue">24px</span>
+                     </div>
+                     <div class="form-group">
+                        <label>텍스트 색상</label>
+                        <input type="color" id="textColor" value="#ffffff" />
+                     </div>
+                  </div>
+                  <div class="form-row">
+                     <div class="form-group">
+                        <label>배경색</label>
+                        <input type="color" id="backgroundColor" value="#000000" />
+                     </div>
+                     <div class="form-group">
+                        <label>위치</label>
+                        <select id="textPosition">
+                           <option value="center">중앙</option>
+                           <option value="top">상단</option>
+                           <option value="bottom">하단</option>
+                           <option value="left">좌측</option>
+                           <option value="right">우측</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="control-buttons">
+                     <button id="showTextBtn" class="control-btn">텍스트 표시</button>
+                     <button id="hideTextBtn" class="control-btn secondary">텍스트 숨김</button>
+                  </div>
+               </div>
+            </section>
+
+            <!-- 이미지 제어 -->
+            <section class="image-control">
+               <h2>🖼️ 이미지 출력 제어</h2>
+               <div class="control-panel">
+                  <div class="form-group">
+                     <label>이미지 파일 선택</label>
+                     <input type="file" id="imageFile" accept="image/*" />
+                     <div id="imagePreview" class="image-preview"></div>
+                  </div>
+                  <div class="form-row">
+                     <div class="form-group">
+                        <label>크기</label>
+                        <input type="range" id="imageSize" min="10" max="100" value="50" />
+                        <span id="imageSizeValue">50%</span>
+                     </div>
+                     <div class="form-group">
+                        <label>위치</label>
+                        <select id="imagePosition">
+                           <option value="center">중앙</option>
+                           <option value="top-left">좌상단</option>
+                           <option value="top-right">우상단</option>
+                           <option value="bottom-left">좌하단</option>
+                           <option value="bottom-right">우하단</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="control-buttons">
+                     <button id="showImageBtn" class="control-btn">이미지 표시</button>
+                     <button id="hideImageBtn" class="control-btn secondary">이미지 숨김</button>
+                  </div>
+               </div>
+            </section>
+
+            <!-- 그리기 제어 -->
+            <section class="drawing-control">
+               <h2>🎨 그리기 제어</h2>
+               <div class="control-panel">
+                  <div class="form-row">
+                     <div class="form-group">
+                        <label>펜 색상</label>
+                        <input type="color" id="penColor" value="#ff0000" />
+                     </div>
+                     <div class="form-group">
+                        <label>펜 굵기</label>
+                        <input type="range" id="penWidth" min="1" max="20" value="3" />
+                        <span id="penWidthValue">3px</span>
+                     </div>
+                  </div>
+                  <div class="control-buttons">
+                     <button id="enableDrawingBtn" class="control-btn">그리기 모드</button>
+                     <button id="disableDrawingBtn" class="control-btn secondary">그리기 해제</button>
+                     <button id="clearDrawingBtn" class="control-btn danger">그림 지우기</button>
+                  </div>
+               </div>
+            </section>
+
+            <!-- 시스템 제어 -->
+            <section class="system-control">
+               <h2>⚙️ 시스템 제어</h2>
+               <div class="control-panel">
+                  <div class="control-buttons">
+                     <button id="clearAllBtn" class="control-btn danger">모든 오버레이 제거</button>
+                     <button id="refreshQueueBtn" class="control-btn">대기열 새로고침</button>
+                  </div>
+               </div>
+            </section>
+         </div>
+      </div>
+
+      <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+      <script src="static/admin.js"></script>
+   </body>
+</html>

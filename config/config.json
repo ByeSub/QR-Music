@@ -1,0 +1,21 @@
+{
+   "database": {
+      "path": "database/music_system.db"
+   },
+   "youtube": {
+      "api_key": "AIzaSyChbsrdb-YfQr30n3ezKpPiCVQ1xmyABYk",
+      "max_results": 5
+   },
+   "server": {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "debug": true
+   },
+   "admin": {
+      "username": "admin",
+      "password": "admin123"
+   },
+   "websocket": {
+      "url": "ws://localhost:5000"
+   }
+}

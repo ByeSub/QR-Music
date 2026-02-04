@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>🎵 노래 신청하기</title>
+      <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+
+         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+         }
+
+         .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+         }
+
+         .title {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+         }
+
+         .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+         }
+
+         .search-section {
+            position: relative;
+            margin-bottom: 30px;
+         }
+
+         .search-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+         }
+
+         .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+         }
+
+         .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+         }
+
+         .search-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s;
+         }
+
+         .search-item:hover {
+            background-color: #f8f9ff;
+         }
+
+         .search-item:last-child {
+            border-bottom: none;
+         }
+
+         .search-item img {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+         }
+
+         .search-item-content {
+            flex: 1;
+            text-align: left;
+         }
+
+         .search-item-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 14px;
+         }
+
+         .search-item-channel {
+            color: #666;
+            font-size: 12px;
+         }
+
+         .loading {
+            padding: 20px;
+            color: #666;
+            text-align: center;
+         }
+
+         .no-results {
+            padding: 20px;
+            color: #999;
+            text-align: center;
+         }
+
+         .selected-song {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+         }
+
+         .selected-song img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+         }
+
+         .selected-song-content {
+            flex: 1;
+            text-align: left;
+         }
+
+         .selected-song-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+         }
+
+         .selected-song-channel {
+            color: #666;
+            font-size: 14px;
+         }
+
+         .request-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: none;
+         }
+
+         .request-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+         }
+
+         .request-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+         }
+
+         .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            display: none;
+         }
+
+         .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            display: none;
+         }
+
+         .guide {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #0d47a1;
+            font-size: 14px;
+         }
+
+         @media (max-width: 600px) {
+            .container {
+               padding: 20px;
+               margin: 10px;
+            }
+
+            .title {
+               font-size: 2em;
+            }
+
+            .search-item img {
+               width: 50px;
+               height: 38px;
+            }
+
+            .selected-song img {
+               width: 60px;
+               height: 45px;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="container">
+         <div class="title">🎵</div>
+         <h1 class="subtitle">KPOP 뮤직비디오 신청</h1>
+
+         <div class="guide">
+            💡 곡 제목이나 아티스트명을 입력하면 공식 뮤직비디오를 검색할 수 있습니다.<br />
+            예: "NewJeans Get Up", "IVE 아이엠", "에스파 Spicy" 등
+         </div>
+
+         <form id="requestForm">
+            <div class="search-section">
+               <input type="text" id="searchInput" class="search-input" placeholder="🔍 곡 제목 또는 아티스트명을 입력하세요..." autocomplete="off" required />
+               <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+
+            <div id="selectedSong" class="selected-song">
+               <div style="display: flex; align-items: center">
+                  <img id="selectedThumbnail" src="" alt="" />
+                  <div class="selected-song-content">
+                     <div id="selectedTitle" class="selected-song-title"></div>
+                     <div id="selectedChannel" class="selected-song-channel"></div>
+                  </div>
+               </div>
+            </div>
+
+            <button type="submit" id="requestBtn" class="request-btn">🎵 이 곡을 신청하기</button>
+         </form>
+
+         <div id="successMessage" class="success-message"></div>
+         <div id="errorMessage" class="error-message"></div>
+      </div>
+
+      <script>
+         let searchTimeout
+         let selectedSong = null
+
+         const searchInput = document.getElementById('searchInput')
+         const searchDropdown = document.getElementById('searchDropdown')
+         const selectedSongDiv = document.getElementById('selectedSong')
+         const requestBtn = document.getElementById('requestBtn')
+         const form = document.getElementById('requestForm')
+
+         // 검색 입력 이벤트
+         searchInput.addEventListener('input', function () {
+            const query = this.value.trim()
+
+            if (query.length < 2) {
+               hideDropdown()
+               return
+            }
+
+            // 기존 타이머 취소
+            if (searchTimeout) {
+               clearTimeout(searchTimeout)
+            }
+
+            // 500ms 후 검색 실행
+            searchTimeout = setTimeout(() => {
+               searchSongs(query)
+            }, 500)
+         })
+
+         // 검색 함수
+         async function searchSongs(query) {
+            try {
+               showLoading()
+
+               const response = await fetch(`/api/search-kpop?q=${encodeURIComponent(query)}`)
+               const data = await response.json()
+
+               if (data.error) {
+                  showError(data.error)
+                  return
+               }
+
+               displaySearchResults(data.results || [])
+            } catch (error) {
+               console.error('검색 오류:', error)
+               showError('검색 중 오류가 발생했습니다.')
+            }
+         }
+
+         // 로딩 표시
+         function showLoading() {
+            searchDropdown.innerHTML = '<div class="loading">🔍 검색 중...</div>'
+            searchDropdown.style.display = 'block'
+         }
+
+         // 검색 결과 표시
+         function displaySearchResults(results) {
+            if (results.length === 0) {
+               searchDropdown.innerHTML = '<div class="no-results">😔 검색 결과가 없습니다.<br>다른 키워드로 시도해보세요.</div>'
+               searchDropdown.style.display = 'block'
+               return
+            }
+
+            let html = ''
+            results.forEach((song) => {
+               html += `
+                    <div class="search-item" onclick="selectSong(${JSON.stringify(song).replace(/"/g, '&quot;')})">
+                        <img src="${
+                           song.thumbnail
+                        }" alt="썸네일" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNDUiIHZpZXdCb3g9IjAgMCA2MCA0NSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjQ1IiBmaWxsPSIjRjBGMEYwIi8+CjxwYXRoIGQ9Ik0yNSAyMEwyNSAyNUwzMCAyMi41TDI1IDIwWiIgZmlsbD0iIzk5OTk5OSIvPgo8L3N2Zz4K'">
+                        <div class="search-item-content">
+                            <div class="search-item-title">${song.title}</div>
+                            <div class="search-item-channel">${song.channelTitle}</div>
+                        </div>
+                    </div>
+                `
+            })
+
+            searchDropdown.innerHTML = html
+            searchDropdown.style.display = 'block'
+         }
+
+         // 곡 선택
+         function selectSong(song) {
+            selectedSong = song
+
+            document.getElementById('selectedTitle').textContent = song.title
+            document.getElementById('selectedChannel').textContent = song.channelTitle
+            document.getElementById('selectedThumbnail').src = song.thumbnail
+
+            selectedSongDiv.style.display = 'block'
+            requestBtn.style.display = 'block'
+
+            searchInput.value = song.title
+            hideDropdown()
+         }
+
+         // 드롭다운 숨기기
+         function hideDropdown() {
+            searchDropdown.style.display = 'none'
+         }
+
+         // 외부 클릭시 드롭다운 숨기기
+         document.addEventListener('click', function (event) {
+            if (!event.target.closest('.search-section')) {
+               hideDropdown()
+            }
+         })
+
+         // 폼 제출
+         form.addEventListener('submit', async function (e) {
+            e.preventDefault()
+
+            if (!selectedSong) {
+               showError('곡을 선택해주세요.')
+               return
+            }
+
+            try {
+               requestBtn.disabled = true
+               requestBtn.textContent = '🎵 신청 중...'
+
+               const response = await fetch('/api/request', {
+                  method: 'POST',
+                  headers: {
+                     'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                     title: selectedSong.title,
+                     artist: selectedSong.channelTitle,
+                     youtube_url: selectedSong.url,
+                     thumbnail: selectedSong.thumbnail,
+                  }),
+               })
+
+               const result = await response.json()
+
+               if (result.success) {
+                  showSuccess('🎉 곡이 성공적으로 신청되었습니다!')
+                  resetForm()
+               } else {
+                  showError(result.error || '신청 중 오류가 발생했습니다.')
+               }
+            } catch (error) {
+               console.error('신청 오류:', error)
+               showError('신청 중 오류가 발생했습니다.')
+            } finally {
+               requestBtn.disabled = false
+               requestBtn.textContent = '🎵 이 곡을 신청하기'
+            }
+         })
+
+         // 성공 메시지 표시
+         function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage')
+            successDiv.textContent = message
+            successDiv.style.display = 'block'
+
+            setTimeout(() => {
+               successDiv.style.display = 'none'
+            }, 5000)
+         }
+
+         // 오류 메시지 표시
+         function showError(message) {
+            const errorDiv = document.getElementById('errorMessage')
+            errorDiv.textContent = message
+            errorDiv.style.display = 'block'
+
+            setTimeout(() => {
+               errorDiv.style.display = 'none'
+            }, 5000)
+         }
+
+         // 폼 초기화
+         function resetForm() {
+            searchInput.value = ''
+            selectedSong = null
+            selectedSongDiv.style.display = 'none'
+            requestBtn.style.display = 'none'
+            hideDropdown()
+         }
+      </script>
+   </body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>🎉 신청 완료!</title>
+      <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+
+         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+         }
+
+         .container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: slideIn 0.8s ease;
+         }
+
+         @keyframes slideIn {
+            from {
+               opacity: 0;
+               transform: translateY(-30px);
+            }
+            to {
+               opacity: 1;
+               transform: translateY(0);
+            }
+         }
+
+         .success-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+         }
+
+         @keyframes bounce {
+            0%,
+            100% {
+               transform: scale(1);
+            }
+            50% {
+               transform: scale(1.1);
+            }
+         }
+
+         .title {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+         }
+
+         .message {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+         }
+
+         .song-info {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+         }
+
+         .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+         }
+
+         .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+         }
+
+         .btn-primary {
+            background: linear-gradient(45deg, #4caf50, #45a049);
+            color: white;
+         }
+
+         .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+         }
+
+         .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+            border: 2px solid #e0e0e0;
+         }
+
+         .btn-secondary:hover {
+            background: #e8e8e8;
+            transform: translateY(-2px);
+         }
+
+         .info-box {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            color: #333;
+         }
+
+         .info-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #667eea;
+         }
+
+         .info-text {
+            font-size: 0.95em;
+            line-height: 1.5;
+         }
+
+         .countdown {
+            font-size: 1.1em;
+            color: #666;
+            margin-top: 20px;
+            font-weight: 500;
+         }
+
+         /* 모바일 반응형 */
+         @media (max-width: 600px) {
+            .container {
+               padding: 40px 25px;
+               margin: 10px;
+            }
+
+            .title {
+               font-size: 2em;
+            }
+
+            .message {
+               font-size: 1.1em;
+            }
+
+            .buttons {
+               flex-direction: column;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="container">
+         <div class="success-icon">🎉</div>
+         <h1 class="title">신청 완료!</h1>
+         <p class="message">KPOP 뮤직비디오가 성공적으로 신청되었습니다!</p>
+
+         <div class="song-info" id="songInfo">
+            <div id="songTitle">신청된 곡 정보를 불러오는 중...</div>
+         </div>
+
+         <div class="info-box">
+            <div class="info-title">📝 신청 안내</div>
+            <div class="info-text">
+               • 신청하신 곡은 순서대로 재생됩니다<br />
+               • 관리자가 승인 후 재생 목록에 추가됩니다<br />
+               • 공식 뮤직비디오만 재생됩니다
+            </div>
+         </div>
+
+         <div class="buttons">
+            <a href="/request" class="btn btn-primary"> 🎵 다른 곡 신청하기 </a>
+            <a href="/" class="btn btn-secondary"> 🏠 메인으로 돌아가기 </a>
+         </div>
+
+         <div class="countdown" id="countdown">5초 후 자동으로 신청 페이지로 이동합니다...</div>
+      </div>
+
+      <script>
+         // URL에서 곡 정보 가져오기
+         const urlParams = new URLSearchParams(window.location.search)
+         const songTitle = urlParams.get('song')
+         const artist = urlParams.get('artist')
+
+         // 곡 정보 표시
+         const songInfo = document.getElementById('songInfo')
+         const songTitleElement = document.getElementById('songTitle')
+
+         if (songTitle) {
+            if (artist) {
+               songTitleElement.textContent = `🎵 ${songTitle} - ${artist}`
+            } else {
+               songTitleElement.textContent = `🎵 ${songTitle}`
+            }
+         } else {
+            songTitleElement.textContent = '🎵 KPOP 뮤직비디오 신청이 완료되었습니다!'
+         }
+
+         // 카운트다운 및 자동 리다이렉트
+         let countdown = 5
+         const countdownElement = document.getElementById('countdown')
+
+         const countdownInterval = setInterval(() => {
+            countdown--
+            if (countdown > 0) {
+               countdownElement.textContent = `${countdown}초 후 자동으로 신청 페이지로 이동합니다...`
+            } else {
+               countdownElement.textContent = '이동 중...'
+               clearInterval(countdownInterval)
+               window.location.href = '/request'
+            }
+         }, 1000)
+
+         // 페이지 클릭시 카운트다운 중지
+         document.addEventListener('click', () => {
+            clearInterval(countdownInterval)
+            countdownElement.textContent = '자동 이동이 취소되었습니다.'
+         })
+
+         // 축하 효과
+         function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#4CAF50', '#FF6B6B', '#FFE66D']
+
+            for (let i = 0; i < 50; i++) {
+               setTimeout(() => {
+                  const confetti = document.createElement('div')
+                  confetti.style.position = 'fixed'
+                  confetti.style.left = Math.random() * window.innerWidth + 'px'
+                  confetti.style.top = '-10px'
+                  confetti.style.width = '10px'
+                  confetti.style.height = '10px'
+                  confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]
+                  confetti.style.borderRadius = '50%'
+                  confetti.style.pointerEvents = 'none'
+                  confetti.style.zIndex = '9999'
+                  confetti.style.animation = 'fall 3s linear forwards'
+
+                  document.body.appendChild(confetti)
+
+                  setTimeout(() => {
+                     confetti.remove()
+                  }, 3000)
+               }, i * 100)
+            }
+         }
+
+         // CSS 애니메이션 추가
+         const style = document.createElement('style')
+         style.textContent = `
+            @keyframes fall {
+                from {
+                    transform: translateY(-10px) rotate(0deg);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(${window.innerHeight + 10}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `
+         document.head.appendChild(style)
+
+         // 페이지 로드 시 축하 효과 실행
+         window.addEventListener('load', () => {
+            setTimeout(createConfetti, 500)
+         })
+      </script>
+   </body>
+</html>

@@ -1,0 +1,427 @@
+/* 관리자 페이지 전용 스타일 */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+   min-height: 100vh;
+   color: #333;
+}
+
+/* 로그인 화면 */
+.login-screen {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-height: 100vh;
+   background: rgba(0, 0, 0, 0.3);
+}
+
+.login-container {
+   background: white;
+   padding: 40px;
+   border-radius: 15px;
+   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+   width: 100%;
+   max-width: 400px;
+}
+
+.login-container h1 {
+   text-align: center;
+   margin-bottom: 30px;
+   color: #333;
+   font-size: 1.8rem;
+}
+
+.login-form .form-group {
+   margin-bottom: 20px;
+}
+
+.login-form input {
+   width: 100%;
+   padding: 15px;
+   border: 2px solid #e1e5e9;
+   border-radius: 10px;
+   font-size: 1rem;
+   transition: border-color 0.3s ease;
+}
+
+.login-form input:focus {
+   outline: none;
+   border-color: #2a5298;
+}
+
+.login-btn {
+   width: 100%;
+   padding: 15px;
+   background: linear-gradient(135deg, #1e3c72, #2a5298);
+   color: white;
+   border: none;
+   border-radius: 10px;
+   font-size: 1.1rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+}
+
+/* 관리자 대시보드 */
+.admin-dashboard {
+   min-height: 100vh;
+   background: #f5f6fa;
+}
+
+.admin-header {
+   background: linear-gradient(135deg, #1e3c72, #2a5298);
+   color: white;
+   padding: 20px 30px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-header h1 {
+   font-size: 1.8rem;
+   font-weight: 700;
+}
+
+.logout-btn {
+   background: rgba(255, 255, 255, 0.2);
+   color: white;
+   border: 1px solid rgba(255, 255, 255, 0.3);
+   padding: 10px 20px;
+   border-radius: 25px;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+   background: rgba(255, 255, 255, 0.3);
+}
+
+/* 대시보드 콘텐츠 */
+.dashboard-content {
+   padding: 30px;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+   gap: 30px;
+   max-width: 1400px;
+   margin: 0 auto;
+}
+
+/* 섹션 공통 스타일 */
+section {
+   background: white;
+   border-radius: 15px;
+   padding: 25px;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+   transition: transform 0.3s ease;
+}
+
+section:hover {
+   transform: translateY(-5px);
+}
+
+section h2 {
+   margin-bottom: 20px;
+   color: #2c3e50;
+   font-size: 1.3rem;
+   border-bottom: 2px solid #f1f2f6;
+   padding-bottom: 10px;
+}
+
+/* 현재 재생 정보 */
+.current-playing {
+   grid-column: 1 / -1;
+   background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+   color: white;
+}
+
+.current-playing h2 {
+   color: white;
+   border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.current-song {
+   background: rgba(255, 255, 255, 0.1);
+   padding: 20px;
+   border-radius: 10px;
+   margin-bottom: 15px;
+}
+
+.playback-controls {
+   display: flex;
+   gap: 10px;
+}
+
+/* 대기열 관리 */
+.admin-queue {
+   max-height: 300px;
+   overflow-y: auto;
+}
+
+.queue-item {
+   background: #f8f9fa;
+   padding: 15px;
+   border-radius: 10px;
+   margin-bottom: 10px;
+   border-left: 4px solid #2a5298;
+   transition: all 0.3s ease;
+}
+
+.queue-item:hover {
+   background: #e9ecef;
+   transform: translateX(5px);
+}
+
+.queue-item .song-title {
+   font-weight: 600;
+   margin-bottom: 5px;
+}
+
+.queue-item .song-details {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   font-size: 0.9rem;
+   color: #666;
+}
+
+/* 제어 패널 */
+.control-panel {
+   position: relative;
+}
+
+.form-group {
+   margin-bottom: 20px;
+}
+
+.form-group label {
+   display: block;
+   margin-bottom: 8px;
+   font-weight: 600;
+   color: #555;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+   width: 100%;
+   padding: 12px;
+   border: 2px solid #e1e5e9;
+   border-radius: 8px;
+   font-size: 0.9rem;
+   transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+   outline: none;
+   border-color: #2a5298;
+}
+
+.form-group textarea {
+   resize: vertical;
+   min-height: 100px;
+}
+
+.form-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 15px;
+}
+
+/* 범위 입력 */
+.form-group input[type='range'] {
+   padding: 0;
+}
+
+.form-group input[type='range'] + span {
+   display: inline-block;
+   margin-left: 10px;
+   font-weight: 600;
+   color: #2a5298;
+}
+
+/* 파일 입력 */
+.form-group input[type='file'] {
+   padding: 8px;
+   background: #f8f9fa;
+}
+
+/* 이미지 미리보기 */
+.image-preview {
+   margin-top: 10px;
+   text-align: center;
+}
+
+.image-preview img {
+   max-width: 200px;
+   max-height: 200px;
+   border-radius: 10px;
+   border: 2px solid #e1e5e9;
+}
+
+/* 제어 버튼 */
+.control-buttons {
+   display: flex;
+   gap: 10px;
+   flex-wrap: wrap;
+   margin-top: 20px;
+}
+
+.control-btn {
+   padding: 12px 20px;
+   border: none;
+   border-radius: 8px;
+   font-size: 0.9rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   flex: 1;
+   min-width: 120px;
+}
+
+.control-btn:hover {
+   transform: translateY(-2px);
+}
+
+/* 버튼 색상 변형 */
+.control-btn {
+   background: linear-gradient(135deg, #2a5298, #1e3c72);
+   color: white;
+}
+
+.control-btn:hover {
+   box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+}
+
+.control-btn.secondary {
+   background: linear-gradient(135deg, #6c757d, #5a6268);
+   color: white;
+}
+
+.control-btn.secondary:hover {
+   box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
+.control-btn.danger {
+   background: linear-gradient(135deg, #dc3545, #c82333);
+   color: white;
+}
+
+.control-btn.danger:hover {
+   box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* 메시지 */
+.message {
+   padding: 15px;
+   border-radius: 8px;
+   margin: 15px 0;
+   font-weight: 500;
+   text-align: center;
+}
+
+.message.success {
+   background: #d4edda;
+   color: #155724;
+   border: 1px solid #c3e6cb;
+}
+
+.message.error {
+   background: #f8d7da;
+   color: #721c24;
+   border: 1px solid #f5c6cb;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+   .dashboard-content {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 20px;
+   }
+
+   .admin-header {
+      padding: 15px 20px;
+      flex-direction: column;
+      gap: 15px;
+   }
+
+   .admin-header h1 {
+      font-size: 1.5rem;
+   }
+
+   .form-row {
+      grid-template-columns: 1fr;
+   }
+
+   .control-buttons {
+      flex-direction: column;
+   }
+
+   .control-btn {
+      min-width: auto;
+   }
+}
+
+@media (max-width: 480px) {
+   .login-container {
+      margin: 20px;
+      padding: 30px 20px;
+   }
+
+   section {
+      padding: 20px 15px;
+   }
+
+   .dashboard-content {
+      padding: 15px;
+   }
+}
+
+/* 스크롤바 스타일링 */
+.admin-queue::-webkit-scrollbar {
+   width: 6px;
+}
+
+.admin-queue::-webkit-scrollbar-track {
+   background: #f1f1f1;
+   border-radius: 10px;
+}
+
+.admin-queue::-webkit-scrollbar-thumb {
+   background: #c1c1c1;
+   border-radius: 10px;
+}
+
+.admin-queue::-webkit-scrollbar-thumb:hover {
+   background: #a8a8a8;
+}
+
+/* 애니메이션 */
+@keyframes slideIn {
+   from {
+      opacity: 0;
+      transform: translateY(20px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+.queue-item {
+   animation: slideIn 0.5s ease;
+}

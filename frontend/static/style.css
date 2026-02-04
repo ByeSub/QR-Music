@@ -1,0 +1,307 @@
+/* CSS Reset */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+/* 기본 스타일 */
+body {
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   line-height: 1.6;
+   color: #333;
+   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+   min-height: 100vh;
+   padding: 20px;
+}
+
+.container {
+   max-width: 600px;
+   margin: 0 auto;
+   background: rgba(255, 255, 255, 0.95);
+   border-radius: 20px;
+   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(10px);
+   overflow: hidden;
+}
+
+/* 헤더 */
+header {
+   background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+   color: white;
+   padding: 30px 20px;
+   text-align: center;
+}
+
+header h1 {
+   font-size: 2.5rem;
+   margin-bottom: 10px;
+   font-weight: 700;
+}
+
+header p {
+   font-size: 1.1rem;
+   opacity: 0.9;
+}
+
+/* 메인 콘텐츠 */
+main {
+   padding: 30px 20px;
+}
+
+.request-form {
+   background: white;
+   padding: 30px;
+   border-radius: 15px;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+   margin-bottom: 30px;
+}
+
+.form-group {
+   margin-bottom: 25px;
+}
+
+.form-group label {
+   display: block;
+   margin-bottom: 8px;
+   font-weight: 600;
+   color: #555;
+   font-size: 1rem;
+}
+
+.form-group input {
+   width: 100%;
+   padding: 15px;
+   border: 2px solid #e1e5e9;
+   border-radius: 10px;
+   font-size: 1rem;
+   transition: all 0.3s ease;
+   background: #f8f9fa;
+}
+
+.form-group input:focus {
+   outline: none;
+   border-color: #667eea;
+   background: white;
+   transform: translateY(-2px);
+   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+.submit-btn {
+   width: 100%;
+   padding: 18px;
+   background: linear-gradient(135deg, #667eea, #764ba2);
+   color: white;
+   border: none;
+   border-radius: 10px;
+   font-size: 1.1rem;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   position: relative;
+}
+
+.submit-btn:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.submit-btn:active {
+   transform: translateY(0);
+}
+
+.submit-btn:disabled {
+   opacity: 0.6;
+   cursor: not-allowed;
+   transform: none;
+}
+
+/* 메시지 */
+.message {
+   padding: 15px 20px;
+   border-radius: 10px;
+   margin: 20px 0;
+   font-weight: 500;
+   text-align: center;
+}
+
+.message.success {
+   background: #d4edda;
+   color: #155724;
+   border: 1px solid #c3e6cb;
+}
+
+.message.error {
+   background: #f8d7da;
+   color: #721c24;
+   border: 1px solid #f5c6cb;
+}
+
+/* 대기열 섹션 */
+.queue-section {
+   background: white;
+   margin: 20px;
+   padding: 25px;
+   border-radius: 15px;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.queue-section h2 {
+   color: #444;
+   margin-bottom: 20px;
+   font-size: 1.5rem;
+}
+
+.queue-list {
+   max-height: 300px;
+   overflow-y: auto;
+}
+
+.queue-item {
+   background: #f8f9fa;
+   border: 1px solid #e9ecef;
+   border-radius: 10px;
+   padding: 15px;
+   margin-bottom: 10px;
+   transition: all 0.3s ease;
+}
+
+.queue-item:hover {
+   background: #e9ecef;
+   transform: translateX(5px);
+}
+
+.queue-item .song-info {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 5px;
+}
+
+.queue-item .song-title {
+   font-weight: 600;
+   color: #333;
+   font-size: 1.1rem;
+}
+
+.queue-item .song-artist {
+   color: #666;
+   font-size: 0.9rem;
+}
+
+.queue-item .requester {
+   color: #888;
+   font-size: 0.8rem;
+   text-align: right;
+}
+
+.loading {
+   text-align: center;
+   color: #666;
+   font-style: italic;
+   padding: 20px;
+}
+
+.empty-queue {
+   text-align: center;
+   color: #666;
+   padding: 30px;
+   background: #f8f9fa;
+   border-radius: 10px;
+   border: 2px dashed #dee2e6;
+}
+
+/* 푸터 */
+footer {
+   background: #f8f9fa;
+   text-align: center;
+   padding: 20px;
+   color: #666;
+   font-size: 0.9rem;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+   body {
+      padding: 10px;
+   }
+
+   .container {
+      border-radius: 15px;
+   }
+
+   header {
+      padding: 25px 15px;
+   }
+
+   header h1 {
+      font-size: 2rem;
+   }
+
+   main {
+      padding: 20px 15px;
+   }
+
+   .request-form {
+      padding: 20px;
+   }
+
+   .queue-section {
+      margin: 15px;
+      padding: 20px;
+   }
+}
+
+@media (max-width: 480px) {
+   header h1 {
+      font-size: 1.8rem;
+   }
+
+   header p {
+      font-size: 1rem;
+   }
+
+   .form-group input {
+      padding: 12px;
+   }
+
+   .submit-btn {
+      padding: 15px;
+      font-size: 1rem;
+   }
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(20px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+.queue-item {
+   animation: fadeIn 0.5s ease;
+}
+
+/* 스크롤바 스타일링 */
+.queue-list::-webkit-scrollbar {
+   width: 6px;
+}
+
+.queue-list::-webkit-scrollbar-track {
+   background: #f1f1f1;
+   border-radius: 10px;
+}
+
+.queue-list::-webkit-scrollbar-thumb {
+   background: #c1c1c1;
+   border-radius: 10px;
+}
+
+.queue-list::-webkit-scrollbar-thumb:hover {
+   background: #a8a8a8;
+}

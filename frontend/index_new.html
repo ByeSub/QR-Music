@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>QR Music System</title>
+      <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+         }
+
+         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+         }
+
+         .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+         }
+
+         .title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: bold;
+         }
+
+         .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 30px;
+         }
+
+         .qr-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+         }
+
+         .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+         }
+
+         .qr-url {
+            font-family: monospace;
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            word-break: break-all;
+            color: #333;
+            font-size: 14px;
+         }
+
+         .direct-link {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+         }
+
+         .direct-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+         }
+
+         .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            color: #0d47a1;
+         }
+
+         .instructions h3 {
+            margin-bottom: 15px;
+            color: #0d47a1;
+         }
+
+         .instructions ol {
+            text-align: left;
+            max-width: 300px;
+            margin: 0 auto;
+         }
+
+         .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+         }
+
+         @media (max-width: 600px) {
+            .container {
+               padding: 20px;
+               margin: 10px;
+            }
+
+            .title {
+               font-size: 2.5em;
+            }
+
+            .qr-code {
+               width: 150px;
+               height: 150px;
+            }
+         }
+      </style>
+   </head>
+   <body>
+      <div class="container">
+         <div class="title">🎵</div>
+         <h1 class="subtitle">QR Music System</h1>
+
+         <div class="qr-section">
+            <h2 style="margin-bottom: 20px; color: #333">📱 QR코드로 접속하기</h2>
+            <div class="qr-code" id="qrCode">QR 코드 생성 중...</div>
+            <div class="qr-url" id="qrUrl">URL 로딩 중...</div>
+         </div>
+
+         <a href="/request" class="direct-link"> 🎵 바로 노래 신청하기 </a>
+
+         <div class="instructions">
+            <h3>📋 사용 방법</h3>
+            <ol>
+               <li>위 QR코드를 스마트폰으로 스캔하세요</li>
+               <li>또는 "바로 노래 신청하기" 버튼을 클릭하세요</li>
+               <li>원하는 KPOP 뮤직비디오를 검색하세요</li>
+               <li>목록에서 선택 후 신청하면 완료!</li>
+            </ol>
+         </div>
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+      <script>
+         // QR 코드 생성
+         document.addEventListener('DOMContentLoaded', function () {
+            const currentUrl = window.location.origin + '/request'
+            const qrCodeElement = document.getElementById('qrCode')
+            const qrUrlElement = document.getElementById('qrUrl')
+
+            // URL 표시
+            qrUrlElement.textContent = currentUrl
+
+            // QR 코드 생성
+            QRCode.toCanvas(
+               qrCodeElement,
+               currentUrl,
+               {
+                  width: 200,
+                  height: 200,
+                  colorDark: '#333333',
+                  colorLight: '#ffffff',
+                  correctLevel: QRCode.CorrectLevel.M,
+               },
+               function (error) {
+                  if (error) {
+                     console.error('QR 코드 생성 오류:', error)
+                     qrCodeElement.innerHTML = '❌ QR 코드 생성 실패'
+                  }
+               }
+            )
+         })
+      </script>
+   </body>
+</html>
